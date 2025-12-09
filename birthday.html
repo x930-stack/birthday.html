@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给王楚霞宝宝的生日惊喜</title>
+    <style>
+        /* 所有CSS样式保持不变... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            height: 100vh;
+            font-family: "Microsoft Yahei", sans-serif;
+            background-image: url("https://cn-beijing-data.aliyundrive.net/9uR680nr%2F577793794%2F6937af7c06c352e905774053859b459fe55217ae%2F6937af7cb456c1de949c4592a5b5271926e30a33?di=bj29&dr=577793794&f=6937af7c06c352e905774053859b459fe55217ae&op=t&security-token=CAISvgJ1q6Ft5B2yfSjIr5vbGOr8q7Bxj4O8cHHzjU4UWf4Y14iaijz2IHhMf3NpBOkZvvQ1lGlU6%2Fcalq5rR4QAXlDfNVWVbDSPqlHPWZHInuDox55m4cTXNAr%2BIhr%2F29CoEIedZdjBe%2FCrRknZnytou9XTfimjWFrXWv%2Fgy%2BQQDLItUxK%2FcCBNCfpPOwJms7V6D3bKMuu3OROY6Qi5TmgQ41Uh1jgjtPzkkpfFtkGF1GeXkLFF%2B97DRbG%2FdNRpMZtFVNO44fd7bKKp0lQLs0ARrv4r1fMUqW2X543AUgFLhy2KKMPY99xpFgh9a7j0iCbSGyUu%2FhcRm5sw9%2Byfo34lVYnew7oElZNLGbP7AhWvDNQ3S7jN6YihvSt3zmA4YsrdqJPW1dKDogPIx4aBwHbHMFKlwddMkwuio8prWfXtuMkagAEHTwXvaUUjGWxH4f3JX7WeHJv0OeVwLZ%2F1VQiGLdA5JOIr%2FMU9NgxdVNguwZb5bOwjKzE0u9ZD%2FjZDQa2DIwNPdsLIwfSf2mhv%2FJa18q8kCgE2BbM13wSfawH5qyFSIP5hUFWIHNCS1OEH8kMFpq7sn8M3I6yRCi1DKjjKVQmQUSAA&u=AK&x-oss-access-key-id=STS.NXnSPHFoP8AWrWBiNAUq48M1h&x-oss-expires=1765258065&x-oss-process=image%2Fresize%2Cw_400%2Fformat%2Cjpeg&x-oss-signature=97pnp2YShudnEg1tr8d8q9Qaubn7KC8rtTmdKB77xCI%3D&x-oss-signature-version=OSS2");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            position: relative;
+            transition: background-image 1s ease-in-out;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        /* 网易云播放器容器 - 隐藏式 */
+        .netease-player {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 330px;
+            height: 86px;
+            z-index: 10000;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            pointer-events: auto;
+        }
+        
+        .netease-player:hover {
+            opacity: 1;
+        }
+        
+        /* 保持所有其他CSS不变 */
+        /* ... 中间的所有CSS样式保持原样 ... */
+        
+        .big-popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            padding: 40px 60px;
+            border-radius: 80px;
+            color: #fff;
+            font-size: clamp(24px, 8vw, 60px);
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.6), 0 8px 30px rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            opacity: 0;
+            width: fit-content;
+            text-align: center;
+            animation: bigPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes bigPopIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        @keyframes bigPopOut {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+        }
+        
+        @keyframes bigPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .birthday-popup {
+            position: absolute;
+            padding: 22px 28px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 18px;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            opacity: 0;
+            transform: scale(0);
+            width: fit-content;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes popScale {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes popFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes popFly {
+            0% { opacity: 0; transform: translate(var(--fly-start-x), var(--fly-start-y)); }
+            100% { opacity: 1; transform: translate(0, 0); }
+        }
+        
+        @keyframes popOut {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.9; transform: scale(1.05) rotate(2deg); }
+            100% { opacity: 0; transform: scale(0.8) rotate(-2deg); }
+        }
+
+        .music-control {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 16px;
+            text-shadow: 0 0 10px #ff4d94;
+            z-index: 10000;
+            pointer-events: auto;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            white-space: nowrap;
+            backdrop-filter: blur(5px);
+        }
+
+        #playBtn {
+            background: linear-gradient(135deg, #ff66b2, #ff4d94);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 77, 148, 0.8);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        #playBtn:active {
+            transform: scale(0.95);
+        }
+        
+        #playBtn.playing {
+             background: linear-gradient(135deg, #4facfe, #00f2fe);
+             box-shadow: 0 0 10px rgba(79, 172, 254, 0.8);
+        }
+
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #volumeSlider {
+            width: 80px;
+            height: 6px;
+            -webkit-appearance: none;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            outline: none;
+        }
+        #volumeSlider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        #volumeText {
+            font-size: 12px;
+            min-width: 35px;
+            text-align: right;
+        }
+
+        /* 音乐提示 */
+        .music-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+            font-size: 14px;
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 10001;
+            backdrop-filter: blur(5px);
+            max-width: 90%;
+            line-height: 1.5;
+            opacity: 0.8;
+            transition: opacity 1s;
+        }
+        
+        .hint-button {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #ff4d94, #ff66b2);
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-size: 13px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 网易云播放器（右上角） -->
+    <div class="netease-player">
+        <iframe 
+            frameborder="no" 
+            border="0" 
+            marginwidth="0" 
+            marginheight="0" 
+            width="330" 
+            height="86" 
+            src="//music.163.com/outchain/player?type=2&id=2662703155&auto=1&height=66">
+        </iframe>
+    </div>
+    
+    <!-- 我们的音乐控制区（中间） -->
+    <div class="music-control">
+        <button id="playBtn">🎹 点击播放背景音乐</button>
+        <div class="volume-container">
+             <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
+             <span id="volumeText">80%</span>
+        </div>
+    </div>
+    
+    <!-- 音乐提示 -->
+    <div class="music-hint" id="musicHint">
+        右上角有网易云播放器，中间按钮控制背景音乐 🎵
+    </div>
+
+    <!-- 音频部分：四重保障 -->
+    <audio id="birthdayMusic" loop preload="auto">
+        <!-- 第一优先：你上传的奶牛快传音乐 -->
+        <source src="https://cdn.cowtransfer.com/7182b7e5bf5046?token=f589ll" type="audio/mpeg">
+        
+        <!-- 第二层：网易云艾比利原版 -->
+        <source src="https://music.163.com/song/media/outer/url?id=1972375607.mp3" type="audio/mpeg">
+        
+        <!-- 第三层：生日快乐歌 -->
+        <source src="https://music.163.com/song/media/outer/url?id=139774.mp3" type="audio/mpeg">
+        
+        <!-- 第四层：保证可播放的纯音乐 -->
+        <source src="https://cdn.jsdelivr.net/gh/zhw2590582/audio-cdn/SampleAudio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const GIRL_NAME = "王楚霞宝宝"; 
+        const LOVE_WORD = "永远爱你"; 
+        
+        // 背景轮播配置
+        const backgroundImages = [
+            "https://cn-beijing-data.aliyundrive.net/9uR680nr%2F577793794%2F6937af7c06c352e905774053859b459fe55217ae%2F6937af7cb456c1de949c4592a5b5271926e30a33?di=bj29&dr=577793794&f=6937af7c06c352e905774053859b459fe55217ae&op=t&security-token=CAISvgJ1q6Ft5B2yfSjIr5vbGOr8q7Bxj4O8cHHzjU4UWf4Y14iaijz2IHhMf3NpBOkZvvQ1lGlU6%2Fcalq5rR4QAXlDfNVWVbDSPqlHPWZHInuDox55m4cTXNAr%2BIhr%2F29CoEIedZdjBe%2FCrRknZnytou9XTfimjWFrXWv%2Fgy%2BQQDLItUxK%2FcCBNCfpPOwJms7V6D3bKMuu3OROY6Qi5TmgQ41Uh1jgjtPzkkpfFtkGF1GeXkLFF%2B97DRbG%2FdNRpMZtFVNO44fd7bKKp0lQLs0ARrv4r1fMUqW2X543AUgFLhy2KKMPY99xpFgh9a7j0iCbSGyUu%2FhcRm5sw9%2Byfo34lVYnew7oElZNLGbP7AhWvDNQ3S7jN6YihvSt3zmA4YsrdqJPW1dKDogPIx4aBwHbHMFKlwddMkwuio8prWfXtuMkagAEHTwXvaUUjGWxH4f3JX7WeHJv0OeVwLZ%2F1VQiGLdA5JOIr%2FMU9NgxdVNguwZb5bOwjKzE0u9ZD%2FjZDQa2DIwNPdsLIwfSf2mhv%2FJa18q8kCgE2BbM13wSfawH5qyFSIP5hUFWIHNCS1OEH8kMFpq7sn8M3I6yRCi1DKjjKVQmQUSAA&u=AK&x-oss-access-key-id=STS.NXnSPHFoP8AWrWBiNAUq48M1h&x-oss-expires=1765258065&x-oss-process=image%2Fresize%2Cw_400%2Fformat%2Cjpeg&x-oss-signature=97pnp2YShudnEg1tr8d8q9Qaubn7KC8rtTmdKB77xCI%3D&x-oss-signature-version=OSS2",
+            "https://cn-beijing-data.aliyundrive.net/9uR680nr%2F577793794%2F6937af7c06c352e905774053859b459fe55217ae%2F6937af7cb456c1de949c4592a5b5271926e30a33?di=bj29&dr=577793794&f=6937af7c06c352e905774053859b459fe55217ae&op=t&security-token=CAISvgJ1q6Ft5B2yfSjIr5vbGOr8q7Bxj4O8cHHzjU4UWf4Y14iaijz2IHhMf3NpBOkZvvQ1lGlU6%2Fcalq5rR4QAXlDfNVWVbDSPqlHPWZHInuDox55m4cTXNAr%2BIhr%2F29CoEIedZdjBe%2FCrRknZnytou9XTfimjWFrXWv%2Fgy%2BQQDLItUxK%2FcCBNCfpPOwJms7V6D3bKMuu3OROY6Qi5TmgQ41Uh1jgjtPzkkpfFtkGF1GeXkLFF%2B97DRbG%2FdNRpMZtFVNO44fd7bKKp0lQLs0ARrv4r1fMUqW2X543AUgFLhy2KKMPY99xpFgh9a7j0iCbSGyUu%2FhcRm5sw9%2Byfo34lVYnew7oElZNLGbP7AhWvDNQ3S7jN6YihvSt3zmA4YsrdqJPW1dKDogPIx4aBwHbHMFKlwddMkwuio8prWfXtuMkagAEHTwXvaUUjGWxH4f3JX7WeHJv0OeVwLZ%2F1VQiGLdA5JOIr%2FMU9NgxdVNguwZb5bOwjKzE0u9ZD%2FjZDQa2DIwNPdsLIwfSf2mhv%2FJa18q8kCgE2BbM13wSfawH5qyFSIP5hUFWIHNCS1OEH8kMFpq7sn8M3I6yRCi1DKjjKVQmQUSAA&u=AK&x-oss-access-key-id=STS.NXnSPHFoP8AWrWBiNAUq48M1h&x-oss-expires=1765258065&x-oss-process=image%2Fresize%2Cw_400%2Fformat%2Cjpeg&x-oss-signature=97pnp2YShudnEg1tr8d8q9Qaubn7KC8rtTmdKB77xCI%3D&x-oss-signature-version=OSS2",
+            "https://cn-beijing-data.aliyundrive.net/9uR680nr%2F577793794%2F6937af7c06c352e905774053859b459fe55217ae%2F6937af7cb456c1de949c4592a5b5271926e30a33?di=bj29&dr=577793794&f=6937af7c06c352e905774053859b459fe55217ae&op=t&security-token=CAISvgJ1q6Ft5B2yfSjIr5vbGOr8q7Bxj4O8cHHzjU4UWf4Y14iaijz2IHhMf3NpBOkZvvQ1lGlU6%2Fcalq5rR4QAXlDfNVWVbDSPqlHPWZHInuDox55m4cTXNAr%2BIhr%2F29CoEIedZdjBe%2FCrRknZnytou9XTfimjWFrXWv%2Fgy%2BQQDLItUxK%2FcCBNCfpPOwJms7V6D3bKMuu3OROY6Qi5TmgQ41Uh1jgjtPzkkpfFtkGF1GeXkLFF%2B97DRbG%2FdNRpMZtFVNO44fd7bKKp0lQLs0ARrv4r1fMUqW2X543AUgFLhy2KKMPY99xpFgh9a7j0iCbSGyUu%2FhcRm5sw9%2Byfo34lVYnew7oElZNLGbP7AhWvDNQ3S7jN6YihvSt3zmA4YsrdqJPW1dKDogPIx4aBwHbHMFKlwddMkwuio8prWfXtuMkagAEHTwXvaUUjGWxH4f3JX7WeHJv0OeVwLZ%2F1VQiGLdA5JOIr%2FMU9NgxdVNguwZb5bOwjKzE0u9ZD%2FjZDQa2DIwNPdsLIwfSf2mhv%2FJa18q8kCgE2BbM13wSfawH5qyFSIP5hUFWIHNCS1OEH8kMFpq7sn8M3I6yRCi1DKjjKVQmQUSAA&u=AK&x-oss-access-key-id=STS.NXnSPHFoP8AWrWBiNAUq48M1h&x-oss-expires=1765258065&x-oss-process=image%2Fresize%2Cw_400%2Fformat%2Cjpeg&x-oss-signature=97pnp2YShudnEg1tr8d8q9Qaubn7KC8rtTmdKB77xCI%3D&x-oss-signature-version=OSS2"
+        ];
+        const BG_SWITCH_INTERVAL = 5000;
+        
+        // 生日文案库
+        const birthdayTexts = {
+            nickname: [
+                `${GIRL_NAME}生日快乐🎂`,
+                `我的${GIRL_NAME}又长大一岁啦✨`,
+                `全世界最可爱的${GIRL_NAME}🥰`,
+                `专属${GIRL_NAME}的生日惊喜💖`,
+                `${GIRL_NAME}的生日必须超甜🍬`,
+                `今天是${GIRL_NAME}的主场🎉`,
+                `宠爱的${GIRL_NAME}生日快乐🎈`
+            ],
+            blessing: [
+                "愿你永远被温柔以待💐",
+                "生日快乐 不止今天快乐🎊",
+                "岁岁平安 年年有我❤️",
+                "吃好多好多蛋糕🍰 快乐翻倍",
+                "永远少女 永远可爱✨",
+                "平安喜乐 万事胜意🌟",
+                "新的一岁 暴富暴美💰",
+                "解锁新年龄 快乐不设限🎀",
+                "生日拍了拍你：要开心哦😜",
+                "生活明朗 万物可爱 你最可爱🥳"
+            ],
+            love: [
+                `${LOVE_WORD} 💋`,
+                "陪你过的第2个生日🎁",
+                "我好想你",
+                "在一起的第551天❤️",
+                "你是我永远的偏爱💓",
+                "生日有我 年年有我🥰",
+                "把所有温柔都给你🌷",
+                "一屋两人 三餐四季✨",
+                "满心欢喜 只为你💕",
+                "你负责可爱 我负责宠你😘",
+                "目光所及 皆是欢喜👀",
+                "始于心动 终于白首💍",
+                "双向奔赴 才有意义💞",
+                "人间值得 因为有你🌟"
+            ]
+        };
+        
+        // 渐变配色
+        const popupGradients = [
+            "linear-gradient(135deg, #ff99cc, #ff66b2)",
+            "linear-gradient(135deg, #ffc2d1, #ff88cc)",
+            "linear-gradient(135deg, #d8b4fe, #b15eff)",
+            "linear-gradient(135deg, #bfdbfe, #6699ff)",
+            "linear-gradient(135deg, #fef08a, #fedd00)",
+            "linear-gradient(135deg, #fdba74, #ff8800)"
+        ];
+        
+        // 核心配置
+        const MAX_POPUPS = 400;
+        const CREATE_INTERVAL = 10;
+        const POPUP_SHOW_TIME = 1000;
+        const FONT_SIZE_RANGE = [18, 24];
+        
+        // 超大弹窗配置
+        const bigPopupsConfig = [
+            { text: "哈喽~王楚霞小朋友", duration: 2000 },
+            { text: "今天是小朋友的6940天", duration: 1000 },
+            { text: "也是我们的551天！！！！！", duration: 2000 },
+            { text: "王楚霞小朋友生日快乐！！！", duration: 2000 }
+        ];
+        
+        // 工具函数
+        function getRandom(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+        
+        function getRandomText() {
+            const allTexts = [...birthdayTexts.nickname, ...birthdayTexts.blessing, ...birthdayTexts.love];
+            return allTexts[Math.floor(getRandom(0, allTexts.length))];
+        }
+        
+        function getRandomGradient() {
+            return popupGradients[Math.floor(getRandom(0, popupGradients.length))];
+        }
+        
+        function getRandomAnimation(popup) {
+            const animations = ['popScale', 'popFade', 'popFly'];
+            const animType = animations[Math.floor(getRandom(0, animations.length))];
+            
+            if (animType === 'popFly') {
+                const startX = getRandom(-50, 50);
+                const startY = getRandom(-50, 50);
+                popup.style.setProperty('--fly-start-x', `${startX}px`);
+                popup.style.setProperty('--fly-start-y', `${startY}px`);
+            }
+            
+            popup.style.animation = `${animType} 0.7s ease forwards`;
+            return animType;
+        }
+        
+        // 背景轮播
+        function startBgCarousel() {
+            let currentIndex = 0;
+            const body = document.body;
+            
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % backgroundImages.length;
+                body.style.backgroundImage = `url("${backgroundImages[currentIndex]}")`;
+            }, BG_SWITCH_INTERVAL);
+        }
+        
+        // 创建生日弹窗
+        function createBirthdayPopup() {
+            const currentPopups = document.querySelectorAll('.birthday-popup').length;
+            if (currentPopups >= MAX_POPUPS) return;
+            
+            const popup = document.createElement('div');
+            popup.className = 'birthday-popup';
+            popup.textContent = getRandomText();
+            
+            const fontSize = getRandom(...FONT_SIZE_RANGE);
+            popup.style.fontSize = `${fontSize}px`;
+            
+            // 防止溢出屏幕
+            const left = getRandom(5, 80);
+            popup.style.left = `${left}vw`;
+            const top = getRandom(10, 90);
+            popup.style.top = `${top}vh`;
+            
+            popup.style.background = getRandomGradient();
+            
+            getRandomAnimation(popup);
+            
+            document.body.appendChild(popup);
+            
+            setTimeout(() => {
+                popup.style.animation = `popOut 1s ease forwards`;
+                setTimeout(() => {
+                    popup.remove();
+                }, 1000);
+            }, POPUP_SHOW_TIME);
+        }
+        
+        // 创建超大弹窗
+        function createBigPopup(config, callback) {
+            const popup = document.createElement('div');
+            popup.className = 'big-popup';
+            popup.textContent = config.text;
+            popup.style.background = getRandomGradient();
+            document.body.appendChild(popup);
+            
+            popup.style.animation = `bigPopIn 0.8s ease forwards`;
+            
+            setTimeout(() => {
+                popup.style.animation = `bigPopOut 0.8s ease forwards`;
+                setTimeout(() => {
+                    popup.remove();
+                    callback();
+                }, 800);
+            }, config.duration);
+        }
+        
+        // 按顺序播放超大弹窗
+        function playBigPopups() {
+            let index = 0;
+            
+            function playNextPopup() {
+                if (index >= bigPopupsConfig.length) {
+                    startRandomPopups();
+                    return;
+                }
+                
+                createBigPopup(bigPopupsConfig[index], () => {
+                    index++;
+                    playNextPopup();
+                });
+            }
+            
+            playNextPopup();
+        }
+        
+        // 启动随机弹窗
+        function startRandomPopups() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createBirthdayPopup, i * 50);
+            }
+            setInterval(createBirthdayPopup, CREATE_INTERVAL);
+        }
+        
+        // ========== 音乐播放 - 终极保障版 ==========
+        function initMusic() {
+            const music = document.getElementById('birthdayMusic');
+            const playBtn = document.getElementById('playBtn');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const volumeText = document.getElementById('volumeText');
+            const musicHint = document.getElementById('musicHint');
+            
+            let isPlaying = false;
+            music.volume = parseFloat(volumeSlider.value);
+            
+            // 音乐源数组（按优先级）
+            const musicSources = [
+                { 
+                    url: music.querySelector('source').src, // 第一个是你上传的音乐
+                    label: "艾比利 - 一个人想着一个人"
+                },
+                {
+                    url: "https://music.163.com/song/media/outer/url?id=1972375607.mp3",
+                    label: "艾比利原版"
+                },
+                {
+                    url: "https://music.163.com/song/media/outer/url?id=139774.mp3",
+                    label: "生日快乐歌"
+                },
+                {
+                    url: "https://cdn.jsdelivr.net/gh/zhw2590582/audio-cdn/SampleAudio.mp3",
+                    label: "背景音乐"
+                }
+            ];
+            
+            let currentSourceIndex = 0;
+            
+            // 切换音乐源
+            function switchToNextSource() {
+                currentSourceIndex++;
+                if (currentSourceIndex >= musicSources.length) {
+                    musicHint.innerHTML = "🎵 点击播放按钮尝试播放音乐<br>或者使用右上角网易云播放器";
+                    return;
+                }
+                
+                music.src = musicSources[currentSourceIndex].url;
+                music.load();
+                
+                setTimeout(() => {
+                    music.play().then(() => {
+                        isPlaying = true;
+                        playBtn.textContent = `🎵 ${musicSources[currentSourceIndex].label}`;
+                        playBtn.classList.add('playing');
+                        musicHint.innerHTML = `正在播放：${musicSources[currentSourceIndex].label}`;
+                    }).catch(() => {
+                        // 继续尝试下一个
+                        switchToNextSource();
+                    });
+                }, 500);
+            }
+            
+            // 播放按钮点击
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                if(isPlaying) {
+                    music.pause();
+                    isPlaying = false;
+                    playBtn.textContent = "🎹 点击继续播放";
+                    playBtn.classList.remove('playing');
+                    musicHint.innerHTML = "背景音乐已暂停";
+                } else {
+                    music.play().then(() => {
+                        isPlaying = true;
+                        playBtn.textContent = `🎵 ${musicSources[currentSourceIndex].label}`;
+                        playBtn.classList.add('playing');
+                        musicHint.innerHTML = `正在播放：${musicSources[currentSourceIndex].label}`;
+                    }).catch(err => {
+                        console.log("播放失败，尝试其他源");
+                        musicHint.innerHTML = "正在切换音乐源...";
+                        switchToNextSource();
+                    });
+                }
+            });
+            
+            // 全局点击触发
+            const bodyClickHandler = () => {
+                if (!isPlaying) {
+                    music.play().then(() => {
+                        isPlaying = true;
+                        playBtn.textContent = `🎵 ${musicSources[currentSourceIndex].label}`;
+                        playBtn.classList.add('playing');
+                        musicHint.innerHTML = `正在播放：${musicSources[currentSourceIndex].label}`;
+                    }).catch(err => {
+                        musicHint.innerHTML = "请点击播放按钮授权音乐播放<br>或使用右上角网易云播放器";
+                    });
+                }
+            };
+            
+            document.body.addEventListener('click', bodyClickHandler);
+            document.body.addEventListener('touchstart', bodyClickHandler);
+            
+            // 音量控制
+            volumeSlider.addEventListener('input', () => {
+                const volume = parseFloat(volumeSlider.value);
+                music.volume = volume;
+                volumeText.textContent = `${Math.round(volume * 100)}%`;
+            });
+            
+            // 音乐错误处理
+            music.addEventListener('error', (e) => {
+                console.log("音乐加载错误，切换下一个源");
+                musicHint.innerHTML = "正在切换音乐源...";
+                switchToNextSource();
+            });
+            
+            // 10秒后淡出提示
+            setTimeout(() => {
+                if (isPlaying) {
+                    musicHint.style.opacity = "0.4";
+                }
+            }, 10000);
+        }
+        
+        // 启动所有功能
+        window.onload = function() {
+            initMusic();
+            startBgCarousel();
+            playBigPopups();
+        };
+    </script>
+</body>
+</html>
